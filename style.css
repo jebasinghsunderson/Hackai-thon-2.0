@@ -1,0 +1,248 @@
+/* Global styles */
+:root {
+  --bg-light: #caffbf;
+  --bg-dark: #183a37;
+  --text-light: #1b1f1c;
+  --text-dark: #f4fdf8;
+  --card-light: #e9f7ef;
+  --card-dark: #40916c;
+  --accent: #7ecf9d;
+  --accent-dark: #183a37;
+  --transition: 0.4s ease;
+}
+ 
+/* Body */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-light);
+  color: var(--text-light);
+  transition: background var(--transition), color var(--transition);
+}
+
+/* Dark mode */
+body.dark-mode {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* Theme toggle button */
+ .theme-toggle-container {
+  position: static;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+ }
+
+/* Dark mode toggle - sleek circular look */
+#theme-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  cursor: pointer;
+  background: var(--accent);
+  color: var(--text-dark);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  transition: background 0.3s, color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+#theme-toggle:hover {
+  background: #09bc8a;
+  transform: scale(1.08);
+  box-shadow: 0 5px 14px rgba(0,0,0,0.25);
+}
+
+/* In dark mode, button adapts */
+body.dark-mode #theme-toggle {
+  background: #7ecf9d;
+  color: #1b1f1c;
+  box-shadow: 0 0 12px rgba(126, 207, 157, 0.6);
+}
+input, select {
+  width: 100%;
+  padding: 0.7rem;
+  margin: 0.4rem 0 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: border var(--transition), background var(--transition), color var(--transition);
+  font-size: 1rem;
+  background: #fff;
+  color: #1b1f1c;
+}
+input:focus, select:focus {
+  outline: none;
+  border: 1px solid var(--accent-dark);
+  background: #fafff9;
+}
+/* Main container */
+.main-container {
+  max-width: 800px;
+  margin: 4rem auto;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Title */
+.title {
+  font-size: 2.2rem;
+  color: var(--accent-dark);
+  margin-bottom: 2rem;
+}
+body.dark-mode .title {
+  color: #a3f7bf; /* readable in dark mode */
+  background: linear-gradient(90deg, #7ecf9d, #a3f7bf);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Form */
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Section cards */
+.form-section {
+  background: var(--card-light);
+  border-radius: 15px;
+  padding: 1.5rem;
+  text-align: left;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: background var(--transition), transform 0.3s ease;
+}
+.form-section:hover {
+  transform: translateY(-4px);
+}
+body.dark-mode .form-section {
+  background: var(--card-dark);
+}
+body.dark-mode .form-section:hover {
+  background: #52b788; /* subtle hover shade in dark mode */
+}
+
+.form-section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  color: var(--accent-dark);
+}
+body.dark-mode .form-section h2 {
+  color: #a3f7bf; /* visible in dark mode */
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 0.7rem;
+  margin: 0.4rem 0 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: border var(--transition), background var(--transition);
+}
+input:focus {
+  outline: none;
+  border: 1px solid var(--accent-dark);
+  background: #fafff9;
+}
+
+/* Buttons */
+.predict-btn {
+  padding: 0.9rem 1.2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  background: var(--accent);
+  color: var(--text-dark);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background var(--transition), box-shadow var(--transition);
+}
+.predict-btn:hover {
+  background: #09bc8a;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+body.dark-mode .predict-btn {
+  background: #4CAF50; /* visible in dark mode */
+  color: #f4fdf8;
+}
+
+/* Animations */
+.animate-fade-in {
+  animation: fadeIn 1s ease-in-out;
+}
+.animate-slide-down {
+  animation: slideDown 1s ease-out;
+}
+.animate-pop-in {
+  animation: popIn 1s ease-in-out;
+}
+.animate-bounce {
+  animation: bounce 2s infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 1000;
+  padding: 12px 20px;
+  background: rgba(255,255,255,0.85);
+  border-bottom-left-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  transition: background 0.3s;
+  /* Ensure .theme-toggle-container and #language-toggle are inline */
+}
+
+body.dark-mode .top-bar {
+  background: rgba(24,58,55,0.92);
+}
+
+#language-toggle {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--accent);
+  background: var(--card-light);
+  color: var(--text-light);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: 0;
+  box-shadow: 0 2px 8px rgba(126, 207, 157, 0.08);
+  transition: background 0.3s, color 0.3s, border 0.3s;
+}
+body.dark-mode #language-toggle {
+  background: var(--card-dark);
+  border: 1.5px solid var(--accent);
+  color: var(--text-dark);
+}

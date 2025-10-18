@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-bar">
+    <div class="theme-toggle-container">
+      <button id="theme-toggle" aria-label="Toggle dark mode">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="main-container animate-fade-in">
+    <h1 class="title animate-slide-down">🌾 Prediction Result</h1>
+    <div id="result-container"></div>
+
+    <button onclick="goBack()" class="predict-btn animate-bounce">⬅️ Go Back</button>
+  </div>
+
+  <script>
+    // Dark mode toggle (optional)
+    const toggleBtn = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      themeIcon.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    });
+
+    // Display result from localStorage
+    const resultContainer = document.getElementById("result-container");
+    const result = JSON.parse(localStorage.getItem("predictionResult"));
+
+    if (result) {
+      resultContainer.innerHTML = `
+        <div class="result-card animate-pop-in">
+          <h2>🌾 Predicted Crop:</h2>
+          <p>${result.predicted_crop}</p>
+
+          <h2>🧪 Suggested Fertilizer:</h2>
+          <p>${result.predicted_fertilizer}</p>
+
+          <h2>📊 Expected Production:</h2>
+          <p>${result.prediction_scaled} tons</p>
+
+          <h2>🌱 Estimated Yield:</h2>
+          <p>${result.Yield} tons/acre</p>
+        </div>
+      `;
+    } else {
+      resultContainer.innerHTML = `<p style="color:red;">❌ No prediction data found.</p>`;
+    }
+
+    function goBack() {
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
